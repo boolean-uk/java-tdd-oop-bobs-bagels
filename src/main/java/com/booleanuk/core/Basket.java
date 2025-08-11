@@ -1,25 +1,27 @@
 package com.booleanuk.core;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Basket {
-    private List<BasketItem> basketList;
+    private Map<String, BasketItem> basketList;
     private int capacity;
 
     public Basket(int capacity) {
         this.capacity = capacity;
-        this.basketList = new ArrayList<>();
+        this.basketList = new HashMap<String, BasketItem>();
     }
 
-    public boolean addItem(BasketItem item) {
-        basketList.add(item);
+    public boolean addItem(BasketItem basketItem) {
+        basketList.put(basketItem.getSku(), basketItem);
         return true;
     }
 
-    public boolean removeItem(BasketItem item) {
-        if(basketList.contains(item)){
-            basketList.remove(item);
+    public boolean removeItem(BasketItem basketItem) {
+        if(basketList.containsKey(basketItem.getSku())){
+            basketList.remove(basketItem.getSku());
             return true;
         }
         return false;
@@ -27,16 +29,16 @@ public class Basket {
 
     public boolean isFull() {
         int total = 0;
-        for(BasketItem item: basketList){
-            total+= item.getQuantity();
+        for(BasketItem basketItem: basketList.values()){
+            total+= basketItem.getQuantity();
             if(total>=capacity)
                 return true;
         }
         return false;
     }
 
-    public boolean itemInList(BasketItem item) {
-        if(basketList.contains(item)){
+    public boolean itemInList(Item item) {
+        if(basketList.containsKey(item.getSku())){
             return true;
         }
         return false;
@@ -44,13 +46,13 @@ public class Basket {
 
     public float getTotalCost() {
         float total = 0.0f;
-        for(BasketItem item : basketList){
+        for(Item item : basketList){
             total+= item.getTotalCost();
         }
         return total;
     }
 
-    public List<BasketItem> getBasketList() {
+    public List<Item> getBasketList() {
         return basketList;
     }
 

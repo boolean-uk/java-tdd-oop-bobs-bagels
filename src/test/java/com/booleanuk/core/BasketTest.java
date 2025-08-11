@@ -7,11 +7,11 @@ public class BasketTest {
     @Test
     public void ShouldAddBagelToBasket() {
         Bagel bagel = new Bagel("Onion", 0.49f);
-        BasketItem basketItem = new BasketItem(bagel, 1);
+        Item basketItem = new Item(bagel, 1);
         Basket basket = new Basket(2);
 
         Bagel bagel2 = new Bagel("Plain", 0.39f);
-        BasketItem basketItem2 = new BasketItem(bagel2, 1);
+        Item basketItem2 = new Item(bagel2, 1);
 
         Assertions.assertTrue(basket.addItem(basketItem));
         Assertions.assertEquals(1, basket.getBasketList().size());
@@ -22,12 +22,12 @@ public class BasketTest {
     @Test
     public void shouldRemoveExistingBagel() {
         Bagel bagel = new Bagel("Onion", 0.49f);
-        BasketItem basketItem = new BasketItem(bagel, 1);
+        Item basketItem = new Item(bagel, 1);
         Basket basket = new Basket(2);
         basket.addItem(basketItem);
 
         Bagel bagel2 = new Bagel("Plain", 0.39f);
-        BasketItem basketItem2 = new BasketItem(bagel2, 1);
+        Item basketItem2 = new Item(bagel2, 1);
 
         Assertions.assertFalse(basket.removeItem(basketItem2));
         Assertions.assertTrue(basket.removeItem(basketItem));
@@ -38,10 +38,10 @@ public class BasketTest {
     @Test
     public void ShouldWarnWhenBasketIsFull() {
         Bagel bagel = new Bagel("Onion", 0.49f);
-        BasketItem basketItem = new BasketItem(bagel, 1);
+        Item basketItem = new Item(bagel, 1);
 
         Bagel bagel2 = new Bagel("Plain", 0.39f);
-        BasketItem basketItem2 = new BasketItem(bagel2, 1);
+        Item basketItem2 = new Item(bagel2, 1);
 
         Basket basket = new Basket(2);
         basket.addItem(basketItem);
@@ -74,10 +74,10 @@ public class BasketTest {
         Assertions.assertEquals(0, basket.getTotalCost());
 
         Bagel bagel = new Bagel("Onion", 0.49f);
-        BasketItem basketItem = new BasketItem(bagel, 1);
+        Item basketItem = new Item(bagel, 1);
 
         Bagel bagel2 = new Bagel("Plain", 0.39f);
-        BasketItem basketItem2 = new BasketItem(bagel2, 1);
+        Item basketItem2 = new Item(bagel2, 1);
 
         basket.addItem(basketItem);
         basket.addItem(basketItem2);
@@ -88,7 +88,7 @@ public class BasketTest {
     @Test
     public void ShouldAddFilling() {
         Bagel bagel = new Bagel("Onion", 0.49f);
-        BasketItem basketItem = new BasketItem(bagel, 1);
+        Item basketItem = new Item(bagel, 1);
         Filling filling = new Filling("Bacon", 0.12f);
 
         Assertions.assertTrue(basketItem.setFilling(filling));

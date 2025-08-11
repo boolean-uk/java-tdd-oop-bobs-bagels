@@ -1,46 +1,33 @@
 package com.booleanuk.core;
 
 public class BasketItem {
-    private Bagel bagel;
-    private Filling filling;
+    private Item item;
     private int quantity;
+    private String sku;
 
-    public BasketItem(Bagel bagel, int quantity) {
-        this.bagel = bagel;
+    public BasketItem(Item item, int quantity){
+        this.item = item;
         this.quantity = quantity;
     }
 
-    public Bagel getBagel() {
-        return bagel;
+    public Item getItem(){
+        return item;
     }
 
-    public boolean setBagel(Bagel bagel) {
-        this.bagel = bagel;
-        return false;
-    }
-
-    public Filling getFilling() {
-        return filling;
-    }
-
-    public boolean setFilling(Filling filling) {
-        this.filling = filling;
-        return true;
-    }
-
-    public int getQuantity() {
+    public int getQuantity(){
         return quantity;
     }
 
-    public boolean setQuantity(int quantity) {
+    public boolean setQuantity(int quantity){
         this.quantity = quantity;
         return false;
     }
 
-    public float getTotalCost() {
-        if(filling!=null){
-            return (bagel.getPrice()+filling.getPrice())*quantity;
-        }
-        return bagel.getPrice()*quantity;
+    public String getSku(){
+        return item.getSku();
+    }
+
+    public float getTotalCost(PriceList priceList){
+        return priceList.getPrice(item.getSku())*quantity;
     }
 }

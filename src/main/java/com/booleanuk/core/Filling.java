@@ -1,29 +1,23 @@
 package com.booleanuk.core;
 
-public class Filling {
-    private String type;
-    private float price;
+public class Filling implements Item{
+    private String name;
+    private String variant;
+    private String sku;
 
-    public Filling(String type, float price) {
-        this.type = type;
-        this.price = price;
+    public Filling(String name){
+        this.name = name;
     }
 
-    public String getType() {
-        return type;
+    public String getName() {
+        return name;
     }
 
-    public boolean setType(String type) {
-        this.type = type;
-        return false;
+    public String getVariant(){
+        return variant;
     }
 
-    public float getPrice() {
-        return price;
-    }
-
-    public boolean setPrice(float price) {
-        this.price = price;
-        return false;
+    public String getSku(){
+        return sku;
     }
 }

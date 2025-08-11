@@ -1,38 +1,24 @@
 package com.booleanuk.core;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Inventory {
-    private List<Bagel> bagelList;
-    private List<Filling> fillingList;
+    private Map<String, Item> items;
 
     public Inventory() {
-        this.bagelList = new ArrayList<>();
-        this.fillingList = new ArrayList<>();
+        this.items = new HashMap<String, Item>();
     }
 
-    public List<Bagel> getBagelList() {
-        return bagelList;
-    }
-
-    public List<Filling> getFillingList() {
-        return fillingList;
-    }
-
-    public boolean addBagel(Bagel bagel) {
+    public boolean addItem(Item item){
+        items.put(item.getSku(), item);
         return false;
     }
 
-    public boolean addFilling(Filling filling) {
-        return false;
-    }
-
-    public boolean removeBagel(Bagel bagel) {
-        return false;
-    }
-
-    public boolean removeFilling(Filling filling) {
+    public boolean removeItem(Item item){
+        items.remove(item.getSku());
         return false;
     }
 }

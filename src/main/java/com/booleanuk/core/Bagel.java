@@ -1,29 +1,42 @@
 package com.booleanuk.core;
 
-public class Bagel {
-    private String type;
-    private float price;
+public class Bagel implements Item{
+    private String name;
+    private String variant;
+    private String sku;
+    private Filling filling;
 
-    public Bagel(String type, float price){
-        this.type = type;
-        this.price = price;
+    public Bagel(String variant, String sku){
+        name = "Bagel";
+        this.variant = variant;
+        this.sku = sku;
     }
 
-    public String getType() {
-        return type;
+    public String getName() {
+        return name;
     }
 
-    public boolean setType(String type) {
-        this.type = type;
-        return false;
+    public String getVariant(){
+        return variant;
     }
 
-    public float getPrice() {
-        return price;
+    public String getCombiSku(){
+        if (filling != null){
+            return sku + "-" + filling.getSku();
+        }
+        return sku;
     }
 
-    public boolean setPrice(float price) {
-        this.price = price;
-        return false;
+    public String getSku(){
+        return sku;
+    }
+
+    public boolean setFilling(Filling filling){
+        this.filling = filling;
+        return true;
+    }
+
+    public float getPrice(){
+
     }
 }
