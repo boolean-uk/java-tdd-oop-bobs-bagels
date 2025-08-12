@@ -3,7 +3,6 @@ package com.booleanuk.core;
 public class BasketItem {
     private Item item;
     private int quantity;
-    private String sku;
 
     public BasketItem(Item item, int quantity){
         this.item = item;
@@ -24,10 +23,12 @@ public class BasketItem {
     }
 
     public String getSku(){
+        if (item instanceof Bagel)
+            return ((Bagel) item).getCombiSku();
         return item.getSku();
     }
 
     public float getTotalCost(PriceList priceList){
-        return priceList.getPrice(item.getSku())*quantity;
+        return item.getTotalCost(priceList)*quantity;
     }
 }

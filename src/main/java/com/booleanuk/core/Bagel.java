@@ -1,34 +1,28 @@
 package com.booleanuk.core;
 
-public class Bagel implements Item{
-    private String name;
-    private String variant;
-    private String sku;
+public class Bagel extends Item{
     private Filling filling;
 
     public Bagel(String variant, String sku){
-        name = "Bagel";
-        this.variant = variant;
-        this.sku = sku;
+        super("Bagel", variant, sku);
     }
 
-    public String getName() {
-        return name;
+    public String getFillingSku(){
+        return filling.getSku();
     }
 
-    public String getVariant(){
-        return variant;
+    public boolean gotFilling(){
+        if (filling != null){
+            return true;
+        }
+        return false;
     }
 
     public String getCombiSku(){
         if (filling != null){
-            return sku + "-" + filling.getSku();
+            return super.getSku() + "-" + filling.getSku();
         }
-        return sku;
-    }
-
-    public String getSku(){
-        return sku;
+        return getSku();
     }
 
     public boolean setFilling(Filling filling){
@@ -36,7 +30,10 @@ public class Bagel implements Item{
         return true;
     }
 
-    public float getPrice(){
-
+    @Override
+    public float getTotalCost(PriceList priceList){
+        if(this.gotFilling())
+            return priceList.getPrice(super.getSku()) + priceList.getPrice(filling.getSku());
+        return priceList.getPrice(super.getSku());
     }
 }

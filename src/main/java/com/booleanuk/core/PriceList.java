@@ -13,4 +13,8 @@ public class PriceList {
     public float getPrice(String sku){
         return priceList.get(sku);
     }
+
+    public void setPrice(String sku, float price){
+        priceList.put(sku, price);
+    }
 }

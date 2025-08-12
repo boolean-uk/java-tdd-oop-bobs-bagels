@@ -21,4 +21,8 @@ public class Inventory {
         items.remove(item.getSku());
         return false;
     }
+
+    public Map<String, Item> getItems(){
+        return items;
+    }
 }

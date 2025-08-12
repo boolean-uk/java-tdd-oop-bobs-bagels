@@ -7,24 +7,44 @@ import java.util.Map;
 
 public class Basket {
     private Map<String, BasketItem> basketList;
+    private PriceList priceList;
+    private Inventory inventory;
     private int capacity;
 
-    public Basket(int capacity) {
+    public Basket(int capacity, PriceList priceList, Inventory inventory) {
         this.capacity = capacity;
+        this.priceList = priceList;
+        this.inventory = inventory;
         this.basketList = new HashMap<String, BasketItem>();
     }
 
-    public boolean addItem(BasketItem basketItem) {
-        basketList.put(basketItem.getSku(), basketItem);
+    public boolean addItem(Item item, int quantity) {
+        String key = getBasketKey(item);
+        if (basketList.containsKey(key)) {
+            BasketItem DupItem = basketList.get(key);
+            DupItem.setQuantity(DupItem.getQuantity() + quantity);
+        } else {
+            BasketItem basketItem = new BasketItem(item, quantity);
+            basketList.put(key, basketItem);
+        }
         return true;
     }
 
-    public boolean removeItem(BasketItem basketItem) {
-        if(basketList.containsKey(basketItem.getSku())){
-            basketList.remove(basketItem.getSku());
-            return true;
+    public boolean removeItem(Item item) {
+        String key = getBasketKey(item);
+
+        if(!basketList.containsKey(key)){
+            return false;
         }
-        return false;
+
+        int currQuantity = basketList.get(key).getQuantity();
+
+        if(currQuantity > 1){
+            basketList.get(key).setQuantity(currQuantity - 1);
+        }else{
+            basketList.remove(key);
+        }
+        return true;
     }
 
     public boolean isFull() {
@@ -38,7 +58,7 @@ public class Basket {
     }
 
     public boolean itemInList(Item item) {
-        if(basketList.containsKey(item.getSku())){
+        if(basketList.containsKey(getBasketKey(item))){
             return true;
         }
         return false;
@@ -46,14 +66,21 @@ public class Basket {
 
     public float getTotalCost() {
         float total = 0.0f;
-        for(Item item : basketList){
-            total+= item.getTotalCost();
+        for(BasketItem item : basketList.values()){
+            total+= item.getTotalCost(priceList);
         }
         return total;
     }
 
-    public List<Item> getBasketList() {
+    public Map<String, BasketItem> getBasketList() {
         return basketList;
+    }
+
+    private String getBasketKey(Item item) {
+        if (item instanceof Bagel) {
+            return ((Bagel) item).getCombiSku();
+        }
+        return item.getSku();
     }
 
     public int getCapacity() {
@@ -66,5 +93,9 @@ public class Basket {
             return true;
         }
         return false;
+    }
+
+    public boolean isInInventory(Item item){
+        return inventory.getItems().containsKey(item.getSku());
     }
 }
