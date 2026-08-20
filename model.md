@@ -12,11 +12,12 @@ classDiagram
         -int size
         -Array items
 
-        +add(item.type.type) boolean
+        +add(item.type.type) boolean make seperate adds?
         +getCost(item.type.type) float
         +delete() boolean
         +totalCost()
         +protected changeSize() ?
+        +getBasket() String (what the basket has) 
 
     }
 
@@ -39,24 +40,16 @@ classDiagram
     class Bagel{
         -type
         
-        +get()
-        +set()
     }
 
     class Coffee{
         -type
 
-        
-        +get()
-        +set()
     }
 
     class Filling{
         -type
-
         
-        +get()
-        +set()
     }
 
     class Customer{
@@ -82,6 +75,5 @@ classDiagram
     Coffee o-- Item: extends
     Filling o-- Item: extends
 
-    Bagel o-- Filling: has
     
 ```
