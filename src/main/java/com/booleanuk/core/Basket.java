@@ -1,44 +1,59 @@
 package com.booleanuk.core;
 
+import com.booleanuk.core.item_types.*;
+
 public class Basket {
-	private int size;
-	private Object[] arr;
+	protected static int size = 10;
+	private int curSize;
+	private Item[] arr;
 
 	public Basket(){
-		this.size = 10;
-		this.arr = new Object[this.size];
+		this.arr = new Item[Basket.size];
+		this.curSize = 0;
 	}
 
-	public void addBagel(String sku){
-
+	public void addBagel(String sku) throws Exception{
+		if(curSize >= size)
+			throw new Exception("Exceeds maximum basket size!");
+		this.arr[this.curSize] = new Bagel(sku);
+		this.curSize++;
 	}
 
-	public void addCoffee(String sku){
-
+	public void addCoffee(String sku) throws Exception{
+		if(curSize >= size)
+			throw new Exception("Exceeds maximum basket size!");
+		this.arr[this.curSize] = new Coffee(sku);
+		this.curSize++;
 	}
 
-	public void addFilling(String sku){
-
+	public void addFilling(String sku) throws Exception{
+		if(curSize >= size)
+			throw new Exception("Exceeds maximum basket size!");
+		this.arr[this.curSize] = new Filling(sku);
+		this.curSize++;
 	}
 
-	public boolean removeBagel(String sku){
+	public boolean removeItem(String sku){
+		for (int i = 0; i < this.curSize; i++){
+			if(this.arr[i].getSKU() == sku){
+				this.arr[i] = null;
+				this.curSize--;
+				return true;
+			}
+		}
 		return false;
 	}
 
-	public boolean removeCoffee(String sku){
-		return false;
-	}
-
-	public boolean removeFilling(String sku){
-		return false;
+	public float costOf(String sku){
+		return new Item(sku).getPrice();
 	}
 
 	public float totalCost(){
-		return 0f;
-	}
-
-	protected void changeSize(){
-
+		float sum = 0f;
+		for (int i = 0; i < this.curSize; i++){
+			sum += this.arr[i].getPrice();
+		}
+		return sum;
 	}
 	
 	@Override

@@ -10,7 +10,7 @@ public class Coffee extends Item {
 
 	public Coffee(String sku) throws Exception{
 		super(sku);
-		boolean contains = Arrays.stream(this.coffeeSKU).anyMatch(sku::equals);
+		boolean contains = Arrays.stream(Coffee.coffeeSKU).anyMatch(sku::equals);
 		if(!contains){
 			throw new Exception("Must be a valid coffee SKU!");
 		}

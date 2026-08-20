@@ -13,7 +13,7 @@ public class Bagel extends Item{
 
 	public Bagel(String sku) throws Exception{
 		super(sku);
-		boolean contains = Arrays.stream(this.bagelSKU).anyMatch(sku::equals);
+		boolean contains = Arrays.stream(Bagel.bagelSKU).anyMatch(sku::equals);
 		if(!contains){
 			throw new Exception("Must be a valid bagel SKU!");
 		}

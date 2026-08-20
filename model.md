@@ -1,6 +1,6 @@
 ```mermaid
 classDiagram
-    class Shop {
+    class Shop might be added later {
         -Stock map<sku, amount>
 
         +isInStock() boolean
@@ -16,7 +16,6 @@ classDiagram
         +getCost(item.type.type) float
         +delete() boolean
         +totalCost()
-        +protected changeSize() ?
         +getBasket() String (what the basket has) 
 
     }
@@ -24,7 +23,7 @@ classDiagram
     class Manager {
         -name
 
-        +changeBasketCap() void
+        +changeBasketSize() void
     }
 
     class Item {
@@ -39,6 +38,7 @@ classDiagram
 
     class Bagel{
         -type
+        -could have filling, but this can lead to amount of items being over amount in capacity unless you dont count fillings as items...
         
     }
 
@@ -53,23 +53,20 @@ classDiagram
     }
 
     class Customer{
-        -name
-        -email
+        -name?
+        -email?
         -password?
 
-        +add()
-        +seePrice()
-        +getReciept()
+        +getBasket()?
 
     }
 
-    Shop o-- Basket : has a
 
     Customer o-- Basket : has a
 
     Basket o-- Item : has
 
-    Manager o-- Shop : change values
+    Manager o-- Basket : change values
 
     Bagel o-- Item: extends
     Coffee o-- Item: extends
