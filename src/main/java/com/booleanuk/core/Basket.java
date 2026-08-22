@@ -14,9 +14,13 @@ public class Basket {
         this.basketItems = new ArrayList<>();
     }
 
+    public List<BasketItem> getAllItems() {
+        return this.basketItems;
+    }
+
     public void addItemToBasket(Item item) {
         Optional<BasketItem> existingBasketItem = basketItems.stream()
-                .filter(bi -> bi.getItemSku().equalsIgnoreCase(item.getSku()))
+                .filter(bi -> bi.getItemSku().equals(item.getSku()))
                 .findFirst();
 
         if (existingBasketItem.isPresent()) {
@@ -27,7 +31,7 @@ public class Basket {
         }
     }
 
-    public List<BasketItem> getAllItems() {
-        return this.basketItems;
+    public void removeBasketItemBySku(String sku) {
+
     }
- }
+}

@@ -23,4 +23,18 @@ public class BasketTest {
 
         Assertions.assertEquals(1, customer.getBasket().getAllItems().size());
     }
+
+    @Test
+    public void removeBasketItemBySku_shouldRemoveBasketItemFromBasket_successfully() throws Exception {
+
+        Item bagel = inventory.getItemBySku("BGLO");
+
+        customer.getBasket().addItemToBasket(bagel);
+
+        Assertions.assertEquals(1, customer.getBasket().getAllItems().size());
+
+        customer.getBasket().removeBasketItemBySku(bagel.getSku());
+
+        Assertions.assertEquals(0, customer.getBasket().getAllItems().size());
+    }
 }

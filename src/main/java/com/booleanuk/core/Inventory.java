@@ -40,6 +40,6 @@ public class Inventory {
                 .stream()
                 .filter(i -> i.getSku().toLowerCase().equals(sku.toLowerCase()))
                 .findFirst()
-                .orElseThrow(() -> new Exception("Not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Not found"));
     }
 }
