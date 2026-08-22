@@ -17,6 +17,6 @@ public abstract class Item {
         return this.sku;
     }
     public float getPrice() {
-        return 0;
+        return this.price;
     }
 }
