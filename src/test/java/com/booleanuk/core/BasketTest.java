@@ -64,6 +64,18 @@ public class BasketTest {
     }
 
     @Test
+    public void removeBasketItemBySku_throwNoSuchElementExceptionWhenItemDoNotExist_successfully() throws Exception {
+
+        Item coffee = new Coffee("BLÄ", 1, "does not exist", "beer");
+
+        NoSuchElementException exception = Assertions.assertThrows(NoSuchElementException.class, () -> {
+            customer.getBasket().removeBasketItemBySku(coffee.getSku());;
+        });
+
+        Assertions.assertEquals("Basket item with sku " + coffee.getSku() + " not found.", exception.getMessage());
+    }
+
+    @Test
     public void updateAllBasketCapacities_shouldUpdateCapacityAsAManager_successfully() {
         Customer customer2 = new Customer(3, "John");
 
