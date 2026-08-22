@@ -11,7 +11,7 @@ public class BasketItem {
     }
 
     public Item getItem() {
-        return null;
+        return item;
     }
 
     public String getItemSku() {
