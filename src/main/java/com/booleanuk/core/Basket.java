@@ -2,6 +2,7 @@ package com.booleanuk.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 public class Basket {
@@ -32,6 +33,17 @@ public class Basket {
     }
 
     public void removeBasketItemBySku(String sku) {
+        Optional<BasketItem> existingBasketItem = basketItems.stream()
+                .filter(bi -> bi.getItemSku().equals(sku))
+                .findFirst();
 
+        if (existingBasketItem.isPresent()) {
+            this.basketItems = this.basketItems
+                    .stream()
+                    .filter(bi -> bi.getItemSku() != sku)
+                    .toList();
+        } else {
+            throw new NoSuchElementException("Basket item with sku " + sku + " not found.");
+        }
     }
 }
