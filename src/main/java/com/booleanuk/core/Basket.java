@@ -13,6 +13,11 @@ public class Basket {
 
     public Basket() {
         this.basketItems = new ArrayList<>();
+        this.maximumCapacity = 5;
+    }
+
+    public int getTotalItemsCount() {
+        return 0;
     }
 
     public List<BasketItem> getAllItems() {
@@ -20,13 +25,18 @@ public class Basket {
     }
 
     public void addItemToBasket(Item item) {
+
+        if (getTotalItemsCount() >= maximumCapacity) {
+            throw new IllegalStateException("");
+        }
+
         Optional<BasketItem> existingBasketItem = basketItems.stream()
                 .filter(bi -> bi.getItemSku().equals(item.getSku()))
                 .findFirst();
 
         if (existingBasketItem.isPresent()) {
             int existingQuantity = existingBasketItem.get().getQuantity();
-            existingBasketItem.get().setQuantity(existingQuantity =+ 1);
+            existingBasketItem.get().setQuantity(existingQuantity + 1);
         } else {
             basketItems.add(new BasketItem(1, item));
         }

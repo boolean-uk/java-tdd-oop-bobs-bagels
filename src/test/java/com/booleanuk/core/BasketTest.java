@@ -25,6 +25,29 @@ public class BasketTest {
     }
 
     @Test
+    public void addItemToBasket_shouldReceiveMessageWhenBasketIsFull_successfully() throws Exception {
+
+        Item bagel = inventory.getItemBySku("BGLO");
+
+        customer.getBasket().addItemToBasket(bagel);
+        customer.getBasket().addItemToBasket(bagel);
+        customer.getBasket().addItemToBasket(bagel);
+        customer.getBasket().addItemToBasket(bagel);
+        customer.getBasket().addItemToBasket(bagel);
+
+        Assertions.assertEquals(5, customer.getBasket().getTotalItemsCount());
+
+
+        IllegalStateException exception = Assertions.assertThrows(IllegalStateException.class, () -> {
+            customer.getBasket().addItemToBasket(bagel);
+        });
+
+        Assertions.assertEquals(5, customer.getBasket().getTotalItemsCount());
+
+        Assertions.assertEquals("Basket2 is full, you can not add more items.", exception.getMessage());
+    }
+
+    @Test
     public void removeBasketItemBySku_shouldRemoveBasketItemFromBasket_successfully() throws Exception {
 
         Item bagel = inventory.getItemBySku("BGLO");
@@ -37,4 +60,6 @@ public class BasketTest {
 
         Assertions.assertEquals(0, customer.getBasket().getAllItems().size());
     }
+
+
 }
