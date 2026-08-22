@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public class BasketTest {
     Customer customer;
@@ -69,12 +70,21 @@ public class BasketTest {
         List<Basket> baskets = List.of(customer.getBasket(), customer2.getBasket());
         manager.updateAllBasketCapacities(baskets, 6);
 
-
         int customerMaximumCapacity = customer.getBasket().getMaximumCapacity();
         int customer2MaximumCapacity = customer2.getBasket().getMaximumCapacity();
 
-
         Assertions.assertEquals(6, customerMaximumCapacity);
-        Assertions.assertEquals(5, customer2MaximumCapacity);
+        Assertions.assertEquals(6, customer2MaximumCapacity);
+    }
+
+    @Test
+    public void updateAllBasketCapacities_shouldThrowNoSuchElementException_successfully() {
+        List<Basket> baskets = List.of();
+
+        NoSuchElementException exception = Assertions.assertThrows(NoSuchElementException.class, () -> {
+            manager.updateAllBasketCapacities(baskets, 6);
+        });
+
+        Assertions.assertEquals("There are not baskets.", exception.getMessage());
     }
 }

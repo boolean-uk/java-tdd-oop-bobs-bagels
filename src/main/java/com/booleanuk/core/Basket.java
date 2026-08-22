@@ -63,9 +63,10 @@ public class Basket {
     }
 
     public void updateMaximumBasketCapacity(int size) {
+        this.maximumCapacity = size;
     }
 
     public int getMaximumCapacity() {
-        return 0;
+        return this.maximumCapacity;
     }
 }
