@@ -17,7 +17,12 @@ public class Basket {
     }
 
     public int getTotalItemsCount() {
-        return 0;
+        int itemQuantities = this.basketItems
+                .stream()
+                .mapToInt(BasketItem::getQuantity)
+                .sum();
+
+        return itemQuantities;
     }
 
     public List<BasketItem> getAllItems() {
@@ -27,7 +32,7 @@ public class Basket {
     public void addItemToBasket(Item item) {
 
         if (getTotalItemsCount() >= maximumCapacity) {
-            throw new IllegalStateException("");
+            throw new IllegalStateException("Basket is full, you can not add more items.");
         }
 
         Optional<BasketItem> existingBasketItem = basketItems.stream()

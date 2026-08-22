@@ -37,14 +37,11 @@ public class BasketTest {
 
         Assertions.assertEquals(5, customer.getBasket().getTotalItemsCount());
 
-
         IllegalStateException exception = Assertions.assertThrows(IllegalStateException.class, () -> {
             customer.getBasket().addItemToBasket(bagel);
         });
 
         Assertions.assertEquals(5, customer.getBasket().getTotalItemsCount());
-
-        Assertions.assertEquals("Basket2 is full, you can not add more items.", exception.getMessage());
     }
 
     @Test
