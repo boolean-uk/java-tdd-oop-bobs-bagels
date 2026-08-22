@@ -99,4 +99,14 @@ public class BasketTest {
 
         Assertions.assertEquals("There are not baskets.", exception.getMessage());
     }
+
+    @Test
+    public void getTotalCost_asACustomerGetCostOfBagelBeforeAddingToBasket_successfully() throws Exception {
+        Item bagel = inventory.getItemBySku("BGLO");
+        float expectedPrice = 0.49f;
+
+        Assertions.assertEquals(expectedPrice, bagel.getPrice());
+
+        Assertions.assertEquals(0,customer.getBasket().getTotalItemsCount());
+    }
 }
