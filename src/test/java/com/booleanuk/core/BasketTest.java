@@ -2,14 +2,21 @@ package com.booleanuk.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.lang.Exception;
 
 public class BasketTest {
     
-	public Basket b;
+	private Basket b;
+	private final ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+    private final PrintStream originalOut = System.out;
 
 	public BasketTest() {
 		this.b = new Basket();
@@ -83,5 +90,32 @@ public class BasketTest {
 		Assertions.assertEquals(10.43, b.getTotalCost(), 0.0001);
 	}
 
+	@BeforeEach
+    void setUp() {
+        System.setOut(new PrintStream(outContent));
+    }
 
+    @AfterEach
+    void tearDown() {
+        System.setOut(originalOut);
+    }
+
+	@Test
+    void printsExpectedReceipt() throws Exception {
+		for(int i = 0; i < 16; i++){
+			b.addBagel("BGLP");
+		}
+		b.getTotalCost();
+		String printed = outContent.toString();
+		Assertions.assertTrue(printed.contains("~~~ Bob's Bagels ~~~"));
+		Assertions.assertTrue(printed.contains("----------------------------"));
+		Assertions.assertTrue(printed.contains("Plain Bagel"));
+		Assertions.assertTrue(printed.contains("16"));
+		Assertions.assertTrue(printed.contains("£6.24"));
+		Assertions.assertTrue(printed.contains("(-£0.69)"));
+		Assertions.assertTrue(printed.contains("Total"));
+		Assertions.assertTrue(printed.contains("£5.55"));
+		Assertions.assertTrue(printed.contains("You saved a total of £0.69"));
+		Assertions.assertTrue(printed.contains("Thank you for buying!"));
+	}
 }

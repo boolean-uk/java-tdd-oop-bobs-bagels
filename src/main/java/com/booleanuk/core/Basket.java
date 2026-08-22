@@ -1,5 +1,7 @@
 package com.booleanuk.core;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -9,10 +11,12 @@ public class Basket {
 	protected static int size = 30;
 	private int curSize;
 	private Item[] arr;
+	private Inventory inventory;
 
 	public Basket(){
 		this.arr = new Item[Basket.size];
 		this.curSize = 0;
+		this.inventory = new Inventory();
 
 	}
 
@@ -57,35 +61,81 @@ public class Basket {
 	}
 
 	public float costOf(String sku){
-		return new Item(sku).getPrice();
+		return inventory.getPrice(sku);
 	}
 
 	public int getMaxSize(){
 		return Basket.size;
 	}
 
-	public float getTotalCost(){
+	private record Pair(int count, float discount){}
+
+	private String padding(int max, String str){
+		return " ".repeat((max/2) - (str.length()/2)) + str;
+	}
+
+	private String paddTwo(int max, String str1, String str2){
+		int padd = max- str1.length() - str2.length();
+		return str1 +" ".repeat(padd) + str2;
+	}
+
+	private String buildPrint(Map<String,Pair> skuDiscounts, float sum){
+		String print ="";
+		String bobString = "~~~ Bob's Bagels ~~~";
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+		String dateTime = LocalDateTime.now().format(formatter);
+		int maxStringSize = 28;	
+		String div = "-".repeat(maxStringSize) + "\n";
+		
+		print += padding(maxStringSize, bobString) + "\n" + padding(maxStringSize, dateTime) + "\n" + div;
+		String tmp = "";
+		float totDisc = 0f;
+		for (Map.Entry<String, Pair> entry : skuDiscounts.entrySet()) {
+			String sku = entry.getKey();
+			Pair pair = entry.getValue();
+			String nameVarient = this.inventory.getName(sku) + " " + this.inventory.getVarient(sku);
+			String price =  "£" + String.format("%.2f", this.inventory.getPrice(sku)*pair.count);
+			String amountPrice = paddTwo(10, ""+ pair.count, price);
+			tmp += paddTwo(maxStringSize, nameVarient, amountPrice)+ "\n";
+			if(pair.discount != 0){
+				tmp += paddTwo(maxStringSize, "", "(-£" + Math.abs(pair.discount) + ")") + "\n";
+				totDisc += pair.discount;
+			}
+
+		}
+		print += tmp;
+		print += div + paddTwo(maxStringSize, "Total", "£"+ String.format("%.2f", sum))+ "\n";
+		print += "\n" + padding(maxStringSize, "You saved a total of " + "£"+ String.format("%.2f", Math.abs(totDisc))) + "\n";
+		print += "\n" + padding(maxStringSize, "Thank you for buying!");
+		return print;
+	}
+
+	public float getTotalCost(){	
 		float sum = 0f;
-		Map<String, Integer> skuDiscounts = new HashMap<String, Integer>();
+		Map<String, Pair> skuDiscounts = new HashMap<String, Pair>();
 
 		for (int i = 0; i < this.curSize; i++){
 			String sku = this.arr[i].getSKU();
 			int discountCondition = this.arr[i].getDiscountCondition();
 			boolean containsSKU = skuDiscounts.containsKey(sku);
-			System.err.println(discountCondition);
+			// System.err.println(discountCondition);
 
-			if(discountCondition != 0 && !containsSKU){
-				skuDiscounts.put(sku, 1);
+			if(!containsSKU){
+				skuDiscounts.put(sku, new Pair(1, 0f));
+			}else{
+				skuDiscounts.computeIfPresent(sku, (s, p) -> new Pair(p.count() + 1, p.discount()));
+				// System.err.println(skuDiscounts.get(sku).count);
 			}
-			if(containsSKU){
-				skuDiscounts.replace(sku, skuDiscounts.get(sku) + 1);
-			}
-			if(containsSKU && skuDiscounts.get(sku) >= discountCondition){
-				skuDiscounts.replace(sku, 0);
-				sum += this.arr[i].getDiscount();
+			if(containsSKU && discountCondition != 0 && skuDiscounts.get(sku).count % discountCondition == 0){
+				float discount = this.arr[i].getDiscount();
+				skuDiscounts.computeIfPresent(sku, (s, p) -> new Pair(p.count(), p.discount() + discount));
+				sum += discount;
 			}
 			sum += this.arr[i].getPrice();
 		}
+
+		System.out.println(this.buildPrint(skuDiscounts, sum));
+		// System.err.println(this.buildPrint(skuDiscounts, sum));
 		return sum;
 	}
 	
