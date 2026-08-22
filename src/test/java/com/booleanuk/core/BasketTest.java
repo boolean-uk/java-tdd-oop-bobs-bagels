@@ -109,4 +109,26 @@ public class BasketTest {
 
         Assertions.assertEquals(0,customer.getBasket().getTotalItemsCount());
     }
+
+    @Test
+    public void addFilling_asACustomerIShouldBeAbleToChooseFilling_successfully() throws Exception {
+        Bagel bagel = (Bagel) inventory.getItemBySku("BGLO");
+
+        Filling filling = (Filling) inventory.getItemBySku("FILB");
+        Filling filling2 = (Filling) inventory.getItemBySku("FILE");
+
+        bagel.addFilling(filling);
+        bagel.addFilling(filling2);
+
+        Assertions.assertEquals(2, bagel.getFillings().size());
+
+        List<String> expectedFillings = List.of("FILB", "FILE");
+
+        List<String> selectedFillings = bagel.getFillings()
+                .stream()
+                .map(Item::getSku)
+                .toList();
+
+       Assertions.assertEquals(expectedFillings, selectedFillings);
+    }
 }

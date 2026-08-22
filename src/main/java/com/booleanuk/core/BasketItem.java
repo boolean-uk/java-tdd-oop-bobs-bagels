@@ -10,6 +10,10 @@ public class BasketItem {
         this.item = item;
     }
 
+    public Item getItem() {
+        return null;
+    }
+
     public String getItemSku() {
         return this.item.getSku();
     }
