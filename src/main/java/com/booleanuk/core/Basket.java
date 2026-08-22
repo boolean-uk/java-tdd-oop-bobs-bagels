@@ -61,4 +61,11 @@ public class Basket {
             throw new NoSuchElementException("Basket item with sku " + sku + " not found.");
         }
     }
+
+    public void updateMaximumBasketCapacity(int size) {
+    }
+
+    public int getMaximumCapacity() {
+        return 0;
+    }
 }

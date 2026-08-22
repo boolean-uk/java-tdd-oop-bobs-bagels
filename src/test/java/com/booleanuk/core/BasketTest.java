@@ -4,13 +4,17 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 public class BasketTest {
     Customer customer;
+    Manager manager;
     Inventory inventory;
 
     @BeforeEach
     public void BasketTest() {
         this.customer = new Customer(1, "Leon");
+        this.manager = new Manager(2, "Bob");
         this.inventory = new Inventory();
     }
 
@@ -58,5 +62,19 @@ public class BasketTest {
         Assertions.assertEquals(0, customer.getBasket().getAllItems().size());
     }
 
+    @Test
+    public void updateAllBasketCapacities_shouldUpdateCapacityAsAManager_successfully() {
+        Customer customer2 = new Customer(3, "John");
 
+        List<Basket> baskets = List.of(customer.getBasket(), customer2.getBasket());
+        manager.updateAllBasketCapacities(baskets, 6);
+
+
+        int customerMaximumCapacity = customer.getBasket().getMaximumCapacity();
+        int customer2MaximumCapacity = customer2.getBasket().getMaximumCapacity();
+
+
+        Assertions.assertEquals(6, customerMaximumCapacity);
+        Assertions.assertEquals(5, customer2MaximumCapacity);
+    }
 }
