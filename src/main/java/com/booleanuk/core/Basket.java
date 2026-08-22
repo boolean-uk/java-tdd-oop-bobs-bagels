@@ -48,7 +48,11 @@ public class Basket {
 		return new Item(sku).getPrice();
 	}
 
-	public float totalCost(){
+	public int getMaxSize(){
+		return Basket.size;
+	}
+
+	public float getTotalCost(){
 		float sum = 0f;
 		for (int i = 0; i < this.curSize; i++){
 			sum += this.arr[i].getPrice();
@@ -59,7 +63,10 @@ public class Basket {
 	@Override
 	public String toString(){
 		String tmp = "";
-		return tmp;
+		for (int i = 0; i < this.curSize; i++){
+			tmp += this.arr[i].getSKU() + " " + this.arr[i].getName() + " " + this.arr[i].getVarient() + "\n";
+		}
+		return tmp.trim();
 	}
 
 }

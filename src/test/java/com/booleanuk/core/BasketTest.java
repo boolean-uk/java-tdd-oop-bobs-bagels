@@ -1,10 +1,11 @@
 package com.booleanuk.core;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
-import com.booleanuk.core.item_types.Bagel;
-import com.booleanuk.core.item_types.Coffee;
-
+import java.lang.Exception;
 
 public class BasketTest {
     
@@ -15,19 +16,19 @@ public class BasketTest {
 	}
 
 	@Test
-	public void addBagelTest(){
+	public void addBagelTest() throws Exception{
 		b.addBagel("BGLO");
 		Assertions.assertEquals( "BGLO Onion Bagel", b.toString());
 	}
 
 	@Test
-	public void addFillingTest(){
+	public void addFillingTest() throws Exception{
 		b.addFilling("FILB");
 		Assertions.assertEquals("FILB Bacon Filling", b.toString());
 	}
 
 	@Test
-	public void addCoffeeTest(){
+	public void addCoffeeTest() throws Exception{
 		b.addCoffee("COFB");
 		Assertions.assertEquals("COFB Black Coffee", b.toString());
 	}
@@ -35,7 +36,35 @@ public class BasketTest {
 	@Test
 	public void getCostTest(){
 		//"BGLP" Bagel plain 0.39
-		Assertions.assertEquals(0.39, b.costOf("BGLP"));
+		Assertions.assertEquals(0.39, b.costOf("BGLP"), 0.0001);
 	}
+
+	@Test
+	public void removeItemTest() throws Exception{
+		b.addCoffee("COFB");
+		Assertions.assertTrue(b.toString().contains("Black"));
+		Assertions.assertTrue(b.removeItem("COFB"));
+		Assertions.assertEquals("", b.toString());
+		Assertions.assertFalse(b.removeItem("COFB"));
+	}
+
+	@Test
+	public void getTotalCostTest() throws Exception{
+		b.addBagel("BGLP"); // 0.39
+		b.addCoffee("COFB"); // 0.99
+		b.addFilling("FILB"); // 0.12
+		Assertions.assertEquals(0.39 + 0.99 + 0.12, b.getTotalCost(), 0.0001);
+	}
+
+	@Test
+    void throwsWhenBasketIsFull() throws Exception {
+		for (int i = 0; i < b.getMaxSize(); i++){
+			b.addBagel("BGLO");
+		}
+        Exception exception = assertThrows(Exception.class, () -> b.addBagel("BGLO"));
+        assertEquals("Exceeds maximum basket size!", exception.getMessage());
+    }
+
+
 
 }
