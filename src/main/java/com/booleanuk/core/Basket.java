@@ -2,16 +2,29 @@ package com.booleanuk.core;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class Basket {
     private List<BasketItem> basketItems;
+    private int maximumCapacity;
+
+    public Inventory inventory;
 
     public Basket() {
         this.basketItems = new ArrayList<>();
     }
 
     public void addItemToBasket(Item item) {
+        Optional<BasketItem> existingBasketItem = basketItems.stream()
+                .filter(bi -> bi.getItemSku().equalsIgnoreCase(item.getSku()))
+                .findFirst();
 
+        if (existingBasketItem.isPresent()) {
+            int existingQuantity = existingBasketItem.get().getQuantity();
+            existingBasketItem.get().setQuantity(existingQuantity =+ 1);
+        } else {
+            basketItems.add(new BasketItem(1, item));
+        }
     }
 
     public List<BasketItem> getAllItems() {
