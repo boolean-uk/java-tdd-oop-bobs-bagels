@@ -16,7 +16,12 @@ public abstract class Item {
     public String getSku() {
         return this.sku;
     }
+
     public float getPrice() {
         return this.price;
+    }
+
+    public String getVariant() {
+        return "";
     }
 }

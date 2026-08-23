@@ -42,4 +42,8 @@ public class Inventory {
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Not found"));
     }
+
+    public List<Filling> getAllFillings() {
+      return null;
+    }
 }

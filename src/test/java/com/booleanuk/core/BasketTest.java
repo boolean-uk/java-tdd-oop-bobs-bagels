@@ -131,4 +131,17 @@ public class BasketTest {
 
        Assertions.assertEquals(expectedFillings, selectedFillings);
     }
+
+    @Test
+    public void getAllFillings_asACustomerIShouldSeeFillings_successfully() {
+        List<Filling> fillings = customer.getAllFillings(inventory);
+
+        long totalFillings = fillings.stream().count();
+
+        Assertions.assertEquals(6, totalFillings);
+
+        for (Filling filling : fillings) {
+            Assertions.assertEquals(0.12f, filling.getPrice());
+        }
+    }
 }

@@ -1,5 +1,7 @@
 package com.booleanuk.core;
 
+import java.util.List;
+
 public class Customer extends User {
  private Basket basket;
 
@@ -9,5 +11,9 @@ public class Customer extends User {
 }
     public Basket getBasket() {
         return this.basket;
+    }
+
+    public List<Filling> getAllFillings(Inventory inventory) {
+        return null;
     }
 }
