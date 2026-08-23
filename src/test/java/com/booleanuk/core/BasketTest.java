@@ -144,4 +144,17 @@ public class BasketTest {
             Assertions.assertEquals(0.12f, filling.getPrice());
         }
     }
+
+    @Test
+    public void addItemToBasket_shouldThrowIllegalArgumentExceptionIfItemDoesNotExistInInventory_successfully() throws Exception {
+
+        Item bagel = new Bagel("abc", 0.1f, "bagel", "garlic");
+
+        IllegalArgumentException exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            customer.getBasket().addItemToBasket(bagel);
+        });
+
+        Assertions.assertEquals("Item does not exist in inventory", exception.getMessage());
+    }
+
 }
