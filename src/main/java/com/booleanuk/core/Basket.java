@@ -14,6 +14,7 @@ public class Basket {
     public Basket() {
         this.basketItems = new ArrayList<>();
         this.maximumCapacity = 5;
+        this.inventory = new Inventory();
     }
 
     public int getTotalItemsCount() {
@@ -29,10 +30,16 @@ public class Basket {
         return this.basketItems;
     }
 
-    public void addItemToBasket(Item item) {
+    public void addItemToBasket(Item item) throws Exception {
 
         if (getTotalItemsCount() >= maximumCapacity) {
             throw new IllegalStateException("Basket is full, you can not add more items.");
+        }
+
+        try {
+            this.inventory.getItemBySku(item.getSku());
+        } catch (IllegalArgumentException ex) {
+            throw new IllegalArgumentException("Item does not exist in inventory");
         }
 
         Optional<BasketItem> existingBasketItem = basketItems.stream()
