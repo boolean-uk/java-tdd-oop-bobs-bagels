@@ -44,6 +44,14 @@ public class Inventory {
     }
 
     public List<Filling> getAllFillings() {
-      return null;
+        List<Filling> fillings = new ArrayList<>();
+
+        for (Item item : this.stock) {
+            if (item instanceof Filling) {
+                fillings.add((Filling) item);
+            }
+        }
+
+        return fillings;
     }
 }

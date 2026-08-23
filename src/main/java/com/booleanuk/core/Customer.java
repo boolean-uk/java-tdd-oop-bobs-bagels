@@ -14,6 +14,6 @@ public class Customer extends User {
     }
 
     public List<Filling> getAllFillings(Inventory inventory) {
-        return null;
+        return inventory.getAllFillings();
     }
 }
