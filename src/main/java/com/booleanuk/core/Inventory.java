@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Inventory {
+public class Inventory implements Stock{
 
     private Map<String, Item> catalogue;
 
@@ -16,7 +16,8 @@ public class Inventory {
         }
     }
 
-    public boolean has(String sku) {
+    @Override
+    public boolean hasItem(String sku) {
         return catalogue.containsKey(sku);
     }
 

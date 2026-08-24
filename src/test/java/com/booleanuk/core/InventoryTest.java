@@ -89,6 +89,6 @@ class InventoryTest {
         ));
 
         Assertions.assertEquals(1.50, madeUpShop.priceOf("XYZ1"), 0.001);
-        Assertions.assertFalse(madeUpShop.has("BGLO"));
+        Assertions.assertFalse(madeUpShop.hasItem("BGLO"));
     }
 }
