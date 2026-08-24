@@ -7,8 +7,10 @@ public class Basket {
 
     private List<Item> items;
     private int capacity;
+    private Stock stock;
 
-    public Basket() {
+    public Basket(Stock stock) {
+        this.stock = stock;
         items = new ArrayList<>();
         capacity = 10; // Example capacity, can be adjusted
     }
@@ -28,6 +30,9 @@ public class Basket {
     public boolean add(Item item) {
         if (isFull()) {
             
+            return false;
+        }
+        if (!stock.hasItem(item.getSku())) {
             return false;
         }
         items.add(item);
