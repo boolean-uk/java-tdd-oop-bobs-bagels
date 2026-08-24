@@ -1,20 +1,36 @@
 ```mermaid
 classDiagram
-    class Shop might be added later {
-        -Stock map<sku, amount>
+    class Inventory {
+        -Stock map<sku, Obejct[]>
 
-        +isInStock() boolean
-        +sold(sku) void
+        +getPrice()
+        +getVarient()
+        +getName()
+        +getDiscountCondition()
+        +getDiscount()
 
+    }
+
+    class Stock {
+        hasItem(String sku)
+        getPrice(String sku)
+        getVarient(String sku)
+        getName(String sku)
+        getDiscountCondition(String sku)
+        etDiscount(String sku)
     }
 
     class Basket {
         -int size
         -Array items
+        -Inventory inventory
 
-        +add(item.type.type) boolean make seperate adds?
-        +getCost(item.type.type) float
-        +delete() boolean
+        +Basket(Inventory)
+        +addBagel(Bagel) void
+        +addFilling(sku) void
+        +addCoffee(sku) void
+        +costOf(sku) float
+        +removeItem(sku) boolean
         +totalCost()
         +getBasket() String (what the basket has) 
 
@@ -27,18 +43,27 @@ classDiagram
     }
 
     class Item {
-        -sku
         -price
+        -sku
         -varient
+        -name
+        -discountCondition
+        -discount
+        -inventory
 
-        +get()
-        +set()
+        +getters()
 
     }
 
     class Bagel{
         -type
-        -could have filling, but this can lead to amount of items being over amount in capacity unless you dont count fillings as items...
+        -fillings
+        -totalPrice
+
+        +addFilling() void
+        +removeFilling() void
+        +getPrice() float
+        +getSize() int
         
     }
 
@@ -53,11 +78,9 @@ classDiagram
     }
 
     class Customer{
-        -name?
-        -email?
-        -password?
+        -basket
 
-        +getBasket()?
+        +getBasket()
 
     }
 
@@ -71,6 +94,12 @@ classDiagram
     Bagel o-- Item: extends
     Coffee o-- Item: extends
     Filling o-- Item: extends
+    Bagel o-- Filling: has
+
+    Item o-- Stock: uses
+    Basket o-- Stock: uses
+
+    Inventory o-- Stock: implements
 
     
 ```

@@ -11,17 +11,17 @@ public class Basket {
 	protected static int size = 30;
 	private int curSize;
 	private Item[] arr;
-	private Inventory inventory;
+	private final Stock stock;
 
-	public Basket(){
+	public Basket(Stock stock){
 		this.arr = new Item[Basket.size];
 		this.curSize = 0;
-		this.inventory = new Inventory();
+		this.stock = stock;
 
 	}
 
 	public void addBagel(Bagel bag) throws Exception{
-		if(curSize + bag.getSize()>= size)
+		if(curSize + bag.getSize() >= size)
 			throw new Exception("Exceeds maximum basket size!");
 		this.arr[this.curSize] = bag;
 		this.curSize += bag.getSize() + 1; // + 1 for bagel
@@ -30,14 +30,20 @@ public class Basket {
 	public void addCoffee(String sku) throws Exception{
 		if(curSize >= size)
 			throw new Exception("Exceeds maximum basket size!");
-		this.arr[this.curSize] = new Coffee(sku);
+		if(!this.stock.hasItem(sku)){
+			throw new Exception("Not a valid SKU");
+		}
+		this.arr[this.curSize] = new Coffee(sku, this.stock);
 		this.curSize++;
 	}
 
 	public void addFilling(String sku) throws Exception{
 		if(curSize >= size)
 			throw new Exception("Exceeds maximum basket size!");
-		this.arr[this.curSize] = new Filling(sku);
+		if(!this.stock.hasItem(sku)){
+			throw new Exception("Not a valid SKU");
+		}
+		this.arr[this.curSize] = new Filling(sku, this.stock);
 		this.curSize++;
 	}
 
@@ -61,7 +67,7 @@ public class Basket {
 	}
 
 	public float costOf(String sku){
-		return inventory.getPrice(sku);
+		return stock.getPrice(sku);
 	}
 
 	public int getMaxSize(){
@@ -93,8 +99,8 @@ public class Basket {
 		for (Map.Entry<String, Pair> entry : skuDiscounts.entrySet()) {
 			String sku = entry.getKey();
 			Pair pair = entry.getValue();
-			String nameVarient = this.inventory.getName(sku) + " " + this.inventory.getVarient(sku);
-			String price =  "£" + String.format("%.2f", this.inventory.getPrice(sku)*pair.count);
+			String nameVarient = this.stock.getName(sku) + " " + this.stock.getVarient(sku);
+			String price =  "£" + String.format("%.2f", this.stock.getPrice(sku)*pair.count);
 			String amountPrice = paddTwo(10, ""+ pair.count, price);
 			tmp += paddTwo(maxStringSize, nameVarient, amountPrice)+ "\n";
 			if(pair.discount != 0){

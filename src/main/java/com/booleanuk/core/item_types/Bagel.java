@@ -1,20 +1,19 @@
 package com.booleanuk.core.item_types;
 
+import com.booleanuk.core.Stock;
 import com.booleanuk.core.Item;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.lang.Exception;
 import java.util.List;
 
 public class Bagel extends Item{
-	private static final String[] bagelSKU = {"BGLO", "BGLP", "BGLE", "BGLS"};
 	private List<Filling> filling;
 	private float totalPrice;
 
-	public Bagel(String sku) throws Exception{
-		super(sku);
-		boolean contains = Arrays.stream(Bagel.bagelSKU).anyMatch(sku::equals);
+	public Bagel(String sku, Stock stock) throws Exception{
+		super(sku, stock);
+		boolean contains = stock.hasItem(sku) & sku.contains("BGL");
 		if(!contains){
 			throw new Exception("Must be a valid bagel SKU!");
 		}
@@ -27,7 +26,7 @@ public class Bagel extends Item{
 	}
 
 	public void addFilling(String sku) throws Exception{
-		Filling filling = new Filling(sku);
+		Filling filling = new Filling(sku, this.stock);
 		this.filling.add(filling);
 		this.totalPrice += filling.getPrice();
 	}

@@ -3,8 +3,8 @@ package com.booleanuk.core;
 public class Customer {
     private Basket basket;
 
-    public Customer(){
-        this.basket = new Basket();
+    public Customer(Inventory inventory){
+        this.basket = new Basket(inventory);
     }
 
     public Basket getBasket(){
