@@ -8,6 +8,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.booleanuk.core.item_types.Bagel;
+import com.booleanuk.core.item_types.Filling;
+
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.lang.Exception;
@@ -24,7 +27,8 @@ public class BasketTest {
 
 	@Test
 	public void addBagelTest() throws Exception{
-		b.addBagel("BGLO");
+		Bagel bag = new Bagel("BGLO");
+		b.addBagel(bag);
 		Assertions.assertEquals( "BGLO Onion Bagel", b.toString());
 	}
 
@@ -55,37 +59,55 @@ public class BasketTest {
 		Assertions.assertFalse(b.removeItem("COFB"));
 	}
 
-	// @Test
-	// public void getTotalCostTest() throws Exception{
-	// 	b.addBagel("BGLP"); // 0.39
-	// 	b.addCoffee("COFB"); // 0.99
-	// 	b.addFilling("FILB"); // 0.12
-	// 	Assertions.assertEquals(0.39 + 0.99 + 0.12, b.getTotalCost(), 0.0001);
-	// }
+	@Test
+	public void getTotalCostTest() throws Exception{
+		Bagel bag = new Bagel("BGLP");
+		b.addBagel(bag); // 0.39
+		b.addCoffee("COFB"); // 0.99
+		b.addFilling("FILB"); // 0.12
+		Assertions.assertEquals(0.39 + 0.99 + 0.12, b.getTotalCost(), 0.0001);
+	}
 
 	@Test
-    void throwsWhenBasketIsFull() throws Exception {
+	void throwsWhenBasketIsFull() throws Exception {
+		Bagel bag = new Bagel("BGLO");
+
 		for (int i = 0; i < b.getMaxSize(); i++){
-			b.addBagel("BGLO");
+			b.addBagel(bag);
 		}
-        Exception exception = assertThrows(Exception.class, () -> b.addBagel("BGLO"));
-        assertEquals("Exceeds maximum basket size!", exception.getMessage());
-    }
+		Exception exception = assertThrows(Exception.class, () -> b.addBagel(bag));
+		assertEquals("Exceeds maximum basket size!", exception.getMessage());
+	}
+
+	@Test
+	void throwsWhenBasketIsFull_GigaBagel() throws Exception{
+		Bagel bag = new Bagel("BGLO");
+		for (int i = 0; i < b.getMaxSize(); i++){
+			bag.addFilling(new Filling("FILB"));
+		}
+		Exception exception = assertThrows(Exception.class, () -> b.addBagel(bag));
+		assertEquals("Exceeds maximum basket size!", exception.getMessage());
+	}
 
 	@Test
 	public void discountAppliedTest() throws Exception{
+		Bagel bagO = new Bagel("BGLO");
+		Bagel bagP = new Bagel("BGLP");
+		Bagel bagE = new Bagel("BGLE");
+
+
 		for(int i = 0; i < 16; i++){
-			b.addBagel("BGLP");
+			b.addBagel(bagP);
 		}
 		Assertions.assertEquals(5.55, b.getTotalCost(), 0.0001);
 		for(int i = 0; i < 6; i++){
 			if(i < 2)
-				b.addBagel("BGLO");
+				b.addBagel(bagO);
 			if(i < 3)
 				b.addCoffee("COFB");
 			if(i < 4)
 				b.removeItem("BGLP");
-			b.addBagel("BGLE");
+			b.addBagel(bagE);
 		}
 		Assertions.assertEquals(10.43, b.getTotalCost(), 0.0001);
 	}
@@ -102,8 +124,9 @@ public class BasketTest {
 
 	@Test
     void printsExpectedReceipt() throws Exception {
+		Bagel bagP = new Bagel("BGLP");
 		for(int i = 0; i < 16; i++){
-			b.addBagel("BGLP");
+			b.addBagel(bagP);
 		}
 		b.getTotalCost();
 		String printed = outContent.toString();
