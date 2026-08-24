@@ -19,10 +19,10 @@ public class BagelTest{
     @Test
     public void getSize_addFillingTest() throws Exception{
         Bagel bag = new Bagel("BGLO");
-        Assertions.assertEquals(1, bag.getSize());
+        Assertions.assertEquals(0, bag.getSize());
         Filling fill = new Filling("FILB");
         bag.addFilling(fill);
-        Assertions.assertEquals(2, bag.getSize());
+        Assertions.assertEquals(1, bag.getSize());
     }
 
     @Test
@@ -30,9 +30,9 @@ public class BagelTest{
         Bagel bag = new Bagel("BGLO");
         Filling fill = new Filling("FILB");
         bag.addFilling(fill);
-        Assertions.assertEquals(2, bag.getSize());
-        bag.removeFIlling("FILB");
         Assertions.assertEquals(1, bag.getSize());
+        bag.removeFIlling("FILB");
+        Assertions.assertEquals(0, bag.getSize());
     }
 	
 }

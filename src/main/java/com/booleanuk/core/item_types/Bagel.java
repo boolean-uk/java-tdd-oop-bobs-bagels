@@ -23,7 +23,7 @@ public class Bagel extends Item{
 	}
 
 	public int getSize(){
-		return this.filling.size() + 1; //+1 for the bagel
+		return this.filling.size();
 	}
 
 	public void addFilling(Filling filling){

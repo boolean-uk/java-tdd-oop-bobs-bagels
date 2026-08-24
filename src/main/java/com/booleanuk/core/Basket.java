@@ -21,10 +21,10 @@ public class Basket {
 	}
 
 	public void addBagel(Bagel bag) throws Exception{
-		if(curSize + bag.getSize() -1 >= size)
+		if(curSize + bag.getSize()>= size)
 			throw new Exception("Exceeds maximum basket size!");
 		this.arr[this.curSize] = bag;
-		this.curSize += bag.getSize();
+		this.curSize += bag.getSize() + 1; // + 1 for bagel
 	}
 
 	public void addCoffee(String sku) throws Exception{
