@@ -16,7 +16,7 @@ public class Inventory implements Stock{
         }
     }
 
-    @Override
+    @Override // to show that this is the method im implementing from stock
     public boolean hasItem(String sku) {
         return catalogue.containsKey(sku);
     }
