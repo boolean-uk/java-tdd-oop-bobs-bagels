@@ -143,4 +143,28 @@ public class BasketTest {
         Basket basket = new Basket(inventory);
         Assertions.assertFalse(basket.add(new Bagel("BGLZ", "Bagel", "Nonexistent", 0.49)));
     }
+
+    @Test
+    void basketAcceptsWhateverItsStockSaysIsStocked() {
+        Basket basket = new Basket(new FakeStock("XYZ1"));
+
+        Assertions.assertTrue(basket.add(new Bagel("XYZ1", "Bagel", "Invented", 1.00)));
+        }
+
+    private static class FakeStock implements Stock {
+        private final String stockedSku;
+        FakeStock(String stockedSku) {
+            this.stockedSku = stockedSku;
+        }
+
+        @Override
+        public boolean hasItem(String sku) {
+            return stockedSku.equals(sku);
+        }
+
+
+    }
+
 }
+
+
