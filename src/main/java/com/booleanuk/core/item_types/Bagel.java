@@ -1,6 +1,5 @@
 package com.booleanuk.core.item_types;
 
-
 import com.booleanuk.core.Item;
 
 import java.util.ArrayList;
@@ -11,6 +10,7 @@ import java.util.List;
 public class Bagel extends Item{
 	private static final String[] bagelSKU = {"BGLO", "BGLP", "BGLE", "BGLS"};
 	private List<Filling> filling;
+	private float totalPrice;
 
 	public Bagel(String sku) throws Exception{
 		super(sku);
@@ -26,8 +26,10 @@ public class Bagel extends Item{
 		return this.filling.size();
 	}
 
-	public void addFilling(Filling filling){
+	public void addFilling(String sku) throws Exception{
+		Filling filling = new Filling(sku);
 		this.filling.add(filling);
+		this.totalPrice += filling.getPrice();
 	}
 
 	public void removeFIlling(String sku){
@@ -35,6 +37,11 @@ public class Bagel extends Item{
 			if(this.filling.get(i).getSKU() == sku)
 				this.filling.remove(i);
 		}
+	}
+
+	@Override
+	public float getPrice(){
+		return this.price + this.totalPrice;
 	}
 	
 }

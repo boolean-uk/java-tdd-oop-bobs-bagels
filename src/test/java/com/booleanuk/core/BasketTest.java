@@ -9,7 +9,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.booleanuk.core.item_types.Bagel;
-import com.booleanuk.core.item_types.Filling;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -64,7 +63,7 @@ public class BasketTest {
 		Bagel bag = new Bagel("BGLP");
 		b.addBagel(bag); // 0.39
 		b.addCoffee("COFB"); // 0.99
-		b.addFilling("FILB"); // 0.12
+		bag.addFilling("FILB"); // 0.12
 		Assertions.assertEquals(0.39 + 0.99 + 0.12, b.getTotalCost(), 0.0001);
 	}
 
@@ -83,7 +82,7 @@ public class BasketTest {
 	void throwsWhenBasketIsFull_GigaBagel() throws Exception{
 		Bagel bag = new Bagel("BGLO");
 		for (int i = 0; i < b.getMaxSize(); i++){
-			bag.addFilling(new Filling("FILB"));
+			bag.addFilling("FILB");
 		}
 		Exception exception = assertThrows(Exception.class, () -> b.addBagel(bag));
 		assertEquals("Exceeds maximum basket size!", exception.getMessage());
