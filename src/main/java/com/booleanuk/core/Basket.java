@@ -1,5 +1,7 @@
 package com.booleanuk.core;
 
+import com.booleanuk.core.interfaces.Stock;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -8,13 +10,12 @@ import java.util.Optional;
 public class Basket {
     private List<BasketItem> basketItems;
     private int maximumCapacity;
+    private Stock stock;
 
-    public Inventory inventory;
-
-    public Basket() {
+    public Basket(Stock stock) {
         this.basketItems = new ArrayList<>();
         this.maximumCapacity = 5;
-        this.inventory = new Inventory();
+        this.stock = stock;
     }
 
     public int getTotalItemsCount() {
@@ -36,9 +37,7 @@ public class Basket {
             throw new IllegalStateException("Basket is full, you can not add more items.");
         }
 
-        try {
-            this.inventory.getItemBySku(item.getSku());
-        } catch (IllegalArgumentException ex) {
+        if(!this.stock.hasItem(item.getSku())) {
             throw new IllegalArgumentException("Item does not exist in inventory");
         }
 
@@ -62,7 +61,7 @@ public class Basket {
         if (existingBasketItem.isPresent()) {
             this.basketItems = this.basketItems
                     .stream()
-                    .filter(bi -> bi.getItemSku() != sku)
+                    .filter(bi -> !bi.getItemSku().equals(sku))
                     .toList();
         } else {
             throw new NoSuchElementException("Basket item with sku " + sku + " not found.");

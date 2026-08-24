@@ -11,12 +11,37 @@ public class BasketTest {
     Customer customer;
     Manager manager;
     Inventory inventory;
+    Basket basket;
 
     @BeforeEach
     public void BasketTest() {
-        this.customer = new Customer(1, "Leon");
-        this.manager = new Manager(2, "Bob");
+
         this.inventory = new Inventory();
+
+        // Bagels
+        inventory.addItem(new Bagel("BGLO", 0.49f, "Bagel", "Onion"));
+        inventory.addItem(new Bagel("BGLP", 0.39f, "Bagel", "Plain"));
+        inventory.addItem(new Bagel("BGLE", 0.49f, "Bagel", "Everything"));
+        inventory.addItem(new Bagel("BGLS", 0.49f, "Bagel", "Sesame"));
+
+        // Coffee
+        inventory.addItem(new Coffee("COFB", 0.99f, "Coffee", "Black"));
+        inventory.addItem(new Coffee("COFW", 1.19f, "Coffee", "White"));
+        inventory.addItem(new Coffee("COFC", 1.29f, "Coffee", "Capuccino"));
+        inventory.addItem(new Coffee("COFL", 1.29f, "Coffee", "Latte"));
+
+        // Fillings
+        inventory.addItem(new Filling("FILB", 0.12f, "Filling", "Bacon"));
+        inventory.addItem(new Filling("FILE", 0.12f, "Filling", "Egg"));
+        inventory.addItem(new Filling("FILC", 0.12f, "Filling", "Cheese"));
+        inventory.addItem(new Filling("FILX", 0.12f, "Filling", "Cream Cheese"));
+        inventory.addItem(new Filling("FILS", 0.12f, "Filling", "Smoked Salmon"));
+        inventory.addItem(new Filling("FILH", 0.12f, "Filling", "Ham"));
+
+
+        this.basket = new Basket(this.inventory);
+        this.customer = new Customer(1, "Leon", this.basket);
+        this.manager = new Manager(2, "Bob", this.inventory);
     }
 
     @Test
@@ -77,7 +102,7 @@ public class BasketTest {
 
     @Test
     public void updateAllBasketCapacities_shouldUpdateCapacityAsAManager_successfully() {
-        Customer customer2 = new Customer(3, "John");
+        Customer customer2 = new Customer(3, "John", this.basket);
 
         List<Basket> baskets = List.of(customer.getBasket(), customer2.getBasket());
         manager.updateAllBasketCapacities(baskets, 6);
@@ -156,5 +181,4 @@ public class BasketTest {
 
         Assertions.assertEquals("Item does not exist in inventory", exception.getMessage());
     }
-
 }
