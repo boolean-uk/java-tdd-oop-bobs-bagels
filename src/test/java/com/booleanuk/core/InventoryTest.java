@@ -32,6 +32,14 @@ class InventoryTest {
     }
 
     @Test
+    void inventoryCanBeUsedAsAStock() {
+        Stock stock = inventory;
+
+        Assertions.assertTrue(stock.hasItem("BGLP"));
+        Assertions.assertFalse(stock.hasItem("BGLZ"));
+    }
+
+    @Test
     void plainBagelCostsThirtyNinePence() {
         Assertions.assertEquals(0.39, inventory.priceOf("BGLP"), 0.001);
     }
