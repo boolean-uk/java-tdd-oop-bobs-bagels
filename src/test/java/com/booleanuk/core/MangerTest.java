@@ -29,6 +29,6 @@ public class MangerTest {
     @Test
     public void changeBasketSizeTest(){
         Manger.changeBasketSize(35);
-        Assertions.assertEquals(35, m.getMaxSize());
+        Assertions.assertEquals(35, m.getBasketSize());
     }
 }

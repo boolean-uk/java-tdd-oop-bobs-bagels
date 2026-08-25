@@ -8,7 +8,7 @@ import java.util.Map;
 import com.booleanuk.core.item_types.*;
 
 public class Basket {
-	protected static int size = 30;
+	private static int size = 30;
 	private int curSize;
 	private Item[] arr;
 	private final Stock stock; // Should be static?
@@ -21,14 +21,14 @@ public class Basket {
 	}
 
 	public void addBagel(Bagel bag) throws Exception{ // only one using acuall bagel, only because bagel has its own "basket" of fillings
-		if(curSize + bag.getSize() >= size) // could do String... n
+		if(curSize + bag.getSize() >= getBasketSize()) // could do String... n
 			throw new Exception("Exceeds maximum basket size!");
 		this.arr[this.curSize] = bag;
 		this.curSize += bag.getSize() + 1; // + 1 for bagel
 	}
 
 	public void addCoffee(String sku) throws Exception{
-		if(curSize >= size)
+		if(curSize >= getBasketSize())
 			throw new Exception("Exceeds maximum basket size!");
 		if(!this.stock.hasItem(sku)){
 			throw new Exception("Not a valid SKU");
@@ -38,7 +38,7 @@ public class Basket {
 	}
 
 	public void addFilling(String sku) throws Exception{
-		if(curSize >= size)
+		if(curSize >= getBasketSize())
 			throw new Exception("Exceeds maximum basket size!");
 		if(!this.stock.hasItem(sku)){
 			throw new Exception("Not a valid SKU");
@@ -71,8 +71,12 @@ public class Basket {
 		return stock.getPrice(sku);
 	}
 
-	public int getMaxSize(){
+	public int getBasketSize(){
 		return Basket.size;
+	}
+
+	protected static void setBasketSize(int size){
+		Basket.size = size;
 	}
 
 	private record Pair(int count, float discount){}

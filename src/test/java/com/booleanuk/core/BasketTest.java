@@ -87,7 +87,7 @@ public class BasketTest {
 	void throwsWhenBasketIsFull() throws Exception {
 		Bagel bag = new Bagel("BGLO", inventory);
 
-		for (int i = 0; i < b.getMaxSize(); i++){
+		for (int i = 0; i < b.getBasketSize(); i++){
 			b.addBagel(bag);
 		}
 		Exception exception = assertThrows(Exception.class, () -> b.addBagel(bag));
@@ -97,7 +97,7 @@ public class BasketTest {
 	@Test
 	void throwsWhenBasketIsFull_GigaBagel() throws Exception{
 		Bagel bag = new Bagel("BGLO", inventory);
-		for (int i = 0; i < b.getMaxSize(); i++){
+		for (int i = 0; i < b.getBasketSize(); i++){
 			bag.addFilling("FILB");
 		}
 		Exception exception = assertThrows(Exception.class, () -> b.addBagel(bag));
