@@ -12,12 +12,12 @@ public class Item {
     public Item(String sku, Stock stock) {
         this.stock = stock;
      	try{
-            this.sku = sku;
-            this.price = this.stock.getPrice(sku);
-            this.varient = this.stock.getVarient(sku);
-            this.name = this.stock.getName(sku);
-            this.discountCondition = this.stock.getDiscountCondition(sku);
-            this.discount = this.stock.getDiscount(sku);
+            setSKU(sku);
+            setPrice(this.stock.getPrice(sku));
+            setVarient(this.stock.getVarient(sku));
+            setName(this.stock.getName(sku));
+            setDiscountCondition(this.stock.getDiscountCondition(sku));
+            setDiscount(this.stock.getDiscount(sku));
 		}
 		catch (Exception e){
 			System.out.println("Not a valid SKU");
@@ -48,6 +48,30 @@ public class Item {
 
     public float getDiscount(){
         return this.discount;
+    }
+    
+    private void setPrice(float price){
+        this.price = price;
+    }
+
+    private void setSKU(String sku){
+        this.sku = sku;
+    }
+
+    private void setVarient(String varient){
+        this.varient = varient;
+    }
+
+    private void setName(String name){
+        this.name = name;
+    }
+
+    private void setDiscountCondition(int discountCondition){
+        this.discountCondition = discountCondition;
+    }
+
+    private void setDiscount(float discount){
+        this.discount = discount;
     }
 
 }
