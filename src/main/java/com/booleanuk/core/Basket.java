@@ -11,7 +11,7 @@ public class Basket {
 	protected static int size = 30;
 	private int curSize;
 	private Item[] arr;
-	private final Stock stock;
+	private final Stock stock; // Should be static?
 
 	public Basket(Stock stock){
 		this.arr = new Item[Basket.size];
@@ -20,8 +20,8 @@ public class Basket {
 
 	}
 
-	public void addBagel(Bagel bag) throws Exception{
-		if(curSize + bag.getSize() >= size)
+	public void addBagel(Bagel bag) throws Exception{ // only one using acuall bagel, only because bagel has its own "basket" of fillings
+		if(curSize + bag.getSize() >= size) // could do String... n
 			throw new Exception("Exceeds maximum basket size!");
 		this.arr[this.curSize] = bag;
 		this.curSize += bag.getSize() + 1; // + 1 for bagel
@@ -49,19 +49,20 @@ public class Basket {
 
 	public boolean removeItem(String sku){
 		for (int i = 0; i < this.curSize; i++){
-
-			if(this.arr[i].getSKU() == sku){
-				for (int j = i; j < this.curSize; j++){
-					if (j+1 >= this.curSize){
-						this.arr[j] = null;
-						break;
-					}
-					this.arr[j] = this.arr[j+1];
-				}
-				this.arr[i] = this.arr[i+1];
-				this.curSize--;
-				return true;
+			if(!(this.arr[i].getSKU() == sku)){
+				continue;
 			}
+			for (int j = i; j < this.curSize; j++){
+				if (j+1 >= this.curSize){
+					this.arr[j] = null;
+					break;
+				}
+				this.arr[j] = this.arr[j+1];
+			}
+			this.arr[i] = this.arr[i+1];
+			this.curSize--;
+			return true;
+
 		}
 		return false;
 	}
