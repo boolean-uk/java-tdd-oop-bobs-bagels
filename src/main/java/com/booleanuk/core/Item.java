@@ -2,11 +2,11 @@ package com.booleanuk.core;
 
 public class Item {
     protected float price;
-    protected String sku;
-    protected String varient;
-    protected String name;
-    protected int discountCondition;
-    protected float discount;
+    private String sku;
+    private String varient;
+    private String name;
+    private int discountCondition;
+    private float discount;
     protected Stock stock;
 
     public Item(String sku, Stock stock) {
