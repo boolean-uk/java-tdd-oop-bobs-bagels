@@ -7,10 +7,10 @@ public class Item {
     private String name;
     private int discountCondition;
     private float discount;
-    protected Stock stock;
+    private Stock stock;
 
     public Item(String sku, Stock stock) {
-        this.stock = stock;
+        setStock(stock);
      	try{
             setSKU(sku);
             setPrice(this.stock.getPrice(sku));
@@ -49,6 +49,10 @@ public class Item {
     public float getDiscount(){
         return this.discount;
     }
+
+    protected Stock getStock(){
+        return this.stock;
+    }
     
     private void setPrice(float price){
         this.price = price;
@@ -72,6 +76,10 @@ public class Item {
 
     private void setDiscount(float discount){
         this.discount = discount;
+    }
+
+    private void setStock(Stock stock){
+        this.stock = stock;
     }
 
 }

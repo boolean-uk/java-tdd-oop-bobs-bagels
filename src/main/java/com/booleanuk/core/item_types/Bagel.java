@@ -26,7 +26,7 @@ public class Bagel extends Item{
 	}
 
 	public void addFilling(String sku) throws Exception{
-		Filling filling = new Filling(sku, this.stock);
+		Filling filling = new Filling(sku, this.getStock());
 		this.filling.add(filling);
 		this.totalPrice += filling.getPrice();
 	}
